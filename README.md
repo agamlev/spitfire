@@ -1,12 +1,12 @@
-# Spitfire — WWII dogfight simulator for Mac
+# Spitfire — WWII dogfight simulator for Mac and Windows
 
 ![Outside view](screenshots/outside.png)
 
 A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), and network play for up to 4 players on the same home Wi-Fi.
 
-**[⬇ Download Spitfire.dmg (latest release)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)**
+**[⬇ Mac: Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)** · **[⬇ Windows: Spitfire-Windows.zip (first version, beta)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**
 
-Requires a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or newer.
+Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit Windows 10 or 11 with an OpenGL 3.3 graphics card. Macs and PCs can play together.
 
 ---
 
@@ -16,7 +16,7 @@ Requires a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or newer.
 
 סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות). אפשר גם לשחק ברשת עד 4 שחקנים על אותו Wi-Fi ביתי.
 
-**דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה.
+**דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
 ### התקנה
 
@@ -27,6 +27,14 @@ Requires a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or newer.
    - פותחים **הגדרות המערכת ← פרטיות ואבטחה**, גוללים למטה ולוחצים **Open Anyway** ליד Spitfire.
    - **או** בטרמינל: `xattr -dr com.apple.quarantine /Applications/Spitfire.app`
 4. מעקב ראש עם המצלמה הוא אופציונלי. אם מאשרים גישה למצלמה, מזיזים את הראש כדי להסתכל מסביב בתא הטייס.
+
+### התקנה ב־Windows (גרסה ראשונה, בטא)
+
+1. מורידים את **[Spitfire-Windows.zip](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)** ופותחים אותו (Extract All).
+2. לוחצים פעמיים על **Spitfire.exe** שבתוך התיקייה. הקובץ צריך להישאר ליד התיקייה `data`.
+3. **בפתיחה הראשונה** ייתכן ש־Windows יציג "Windows protected your PC", כי המשחק לא חתום. לוחצים **More info** ואז **Run anyway**.
+4. במשחק ברשת, Windows ישאל על חומת האש. מאשרים **Private networks**.
+5. מעקב ראש במצלמה עדיין לא זמין ב־Windows.
 
 ### משחק ברשת (עד 4 שחקנים)
 
@@ -67,6 +75,12 @@ Requires a Mac with Apple silicon (M1 or later) and macOS 13 Ventura or newer.
 1. Download **[Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)**, open it and drag **Spitfire** to **Applications**.
 2. The app is not notarized by Apple, so macOS blocks it the first time. Open it once and click **Done**. Then go to **System Settings → Privacy & Security** and click **Open Anyway**. Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/Spitfire.app`.
 
+### Windows (first version, beta)
+
+1. Download **[Spitfire-Windows.zip](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**, extract it and double-click **Spitfire.exe** (keep it next to the `data` folder).
+2. If Windows shows "Windows protected your PC" (the game is not signed), click **More info → Run anyway**.
+3. For network play, allow **Private networks** when the firewall asks. Head tracking is not available on Windows yet.
+
 ### Network play (up to 4)
 
 Everyone must be on the same Wi-Fi and run the same version.
@@ -82,5 +96,6 @@ Press **?** or **F2** in the game for all the keys.
 - **Engine, gun, buffet and flap recordings:** from the FlightGear Supermarine Spitfire by Vivian Meazza, GNU GPL v2 or later. The originals and the script that prepares them are in [`sounds-source/`](sounds-source/).
 - **Fonts:** Barlow, under the SIL Open Font License.
 - **Graphics/windowing library:** [raylib](https://www.raylib.com), under the zlib license.
+- **Windows build:** compiled with [mingw-w64](https://www.mingw-w64.org); its runtime start-up code is under the Zope Public License 2.1.
 
 All licence texts are in [`licenses/`](licenses/).
