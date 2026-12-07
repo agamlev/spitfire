@@ -6,6 +6,8 @@ A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics
 
 **[⬇ Mac: Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)** · **[⬇ Windows: Spitfire-Windows.zip (first version, beta)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**
 
+Two maps: an English countryside, or the real land round Kibbutz Gat in Israel, with hills, roads and buildings (pick `Map` in the opening menu).
+
 Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit Windows 10 or 11 with an OpenGL 3.3 graphics card. Macs and PCs can play together.
 
 ---
@@ -15,6 +17,8 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 ## עברית
 
 סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות). אפשר גם לשחק ברשת עד 4 שחקנים על אותו Wi-Fi ביתי.
+
+**שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים ומבנים. בוחרים בתפריט הפתיחה (`Map`).
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -96,6 +100,7 @@ Press **?** or **F2** in the game for all the keys.
 - **Engine, gun, buffet and flap recordings:** from the FlightGear Supermarine Spitfire by Vivian Meazza, GNU GPL v2 or later. The originals and the script that prepares them are in [`sounds-source/`](sounds-source/).
 - **Fonts:** Barlow, under the SIL Open Font License.
 - **Graphics/windowing library:** [raylib](https://www.raylib.com), under the zlib license.
+- **Map of Kibbutz Gat and the land round it:** heights from NASA SRTM (public domain). Ground colours from [Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0, adjusted for the game. Roads, buildings, woods, fields and reservoirs © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database Licence (ODbL).
 - **Windows build:** compiled with [mingw-w64](https://www.mingw-w64.org); its runtime start-up code is under the Zope Public License 2.1.
 
 All licence texts are in [`licenses/`](licenses/).
