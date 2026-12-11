@@ -61,6 +61,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | ← / → | הגה כיוון |
 | ↑ / ↓ | מצערת |
 | SPACE | ירי |
+| 8 | עכבר כסטיק: הזזה = סטיק, קליק ימני = מרכז, קליק שמאלי = ירי (9 / 0 רגישות) |
 | F | מדפים |
 | Z / C, Q / E | מבט לצדדים / למעלה ולמטה (V: קדימה) |
 | Tab | מבט מבחוץ |
@@ -90,6 +91,8 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 Everyone must be on the same Wi-Fi and run the same version.
 - **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Together vs AI, Two sides (blue vs red) or Free for all.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
+
+**Mouse as the stick:** choose `Stick: Mouse` in the opening menu, or press **8** in flight. Moving the mouse moves the stick and it stays where you leave it; right click = back to centre, left click = fire, **9 / 0** = sensitivity.
 
 Press **?** or **F2** in the game for all the keys.
 
