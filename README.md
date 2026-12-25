@@ -2,11 +2,11 @@
 
 ![Outside view](screenshots/outside.png)
 
-A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), and network play for up to 4 players on the same home Wi-Fi.
+A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), a mission against a formation of bombers, and network play for up to 4 players on the same home Wi-Fi.
 
 **[⬇ Mac: Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)** · **[⬇ Windows: Spitfire-Windows.zip (first version, beta)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**
 
-Two maps: an English countryside, or the real land round Kibbutz Gat in Israel, with hills, roads and buildings (pick `Map` in the opening menu).
+Two maps: an English countryside, or the real land round Kibbutz Gat in Israel, with hills, roads, trees and buildings. Pick `Map` when you choose the mission, or in the lobby when you host.
 
 Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit Windows 10 or 11 with an OpenGL 3.3 graphics card. Macs and PCs can play together.
 
@@ -16,9 +16,11 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ## עברית
 
-סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות). אפשר גם לשחק ברשת עד 4 שחקנים על אותו Wi-Fi ביתי.
+סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות), ומשימה נגד מבנה מפציצים. אפשר גם לשחק ברשת עד 4 שחקנים על אותו Wi-Fi ביתי.
 
-**שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים ומבנים. בוחרים בתפריט הפתיחה (`Map`).
+**שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים, עצים ומבנים. בוחרים `Map` יחד עם המשימה, או בלובי כשמארחים משחק.
+
+**שתי משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים, או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל.
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -47,9 +49,11 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 - **המארח:** לוחץ **HOST A GAME**. אם macOS שואל "לאפשר חיבורים נכנסים?", עונים **Allow**.
 - **החברים:** לוחצים **JOIN A GAME** ובוחרים את המשחק מהרשימה, או מקלידים את הכתובת שמופיעה אצל המארח.
 - **מצבי משחק** (המארח בוחר ולוחץ **START**):
-  - **Together vs AI** — כולם יחד נגד גלים של אויבים, אויב אחד לכל שחקן או מספר שבוחרים.
+  - **Bombers** — כולם יחד נגד שישה מפציצים. כשכולם למטה, מגיעים שישה חדשים.
+  - **Vs fighters** — כולם יחד נגד גלים של מטוסי קרב, אויב אחד לכל שחקן או מספר שבוחרים.
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
-  - **Free for all** — כל אחד נגד כולם.
+  - **Free for all** — כל אחד נגד כולם. עם חבר אחד זה דו־קרב.
+- מי שנופל חוזר לאוויר לבד אחרי כמה שניות.
 - המארח הוא מרכז המשחק, אז עדיף שזה יהיה המחשב החזק מביניכם. שחקן שמגיע באמצע נכנס ישר למשחק.
 
 ### מקשים עיקריים
@@ -66,7 +70,9 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | Z / C, Q / E | מבט לצדדים / למעלה ולמטה (V: קדימה) |
 | Tab | מבט מבחוץ |
 | H | מעקב ראש במצלמה |
-| Backspace | המראה מחדש |
+| Shift (לחוץ) | זום וכיוון עדין |
+| N | יריב חדש, או התחלה מחדש של משימת המפציצים |
+| Backspace | בטיסה לבד: חזרה לבחירת המשימה. ברשת: חזרה מיד לאוויר |
 | ? או F2 | כל המקשים |
 
 </div>
@@ -86,15 +92,19 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 2. If Windows shows "Windows protected your PC" (the game is not signed), click **More info → Run anyway**.
 3. For network play, allow **Private networks** when the firewall asks. Head tracking is not available on Windows yet.
 
+### Flying alone
+
+Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader.
+
 ### Network play (up to 4)
 
 Everyone must be on the same Wi-Fi and run the same version.
-- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Together vs AI, Two sides (blue vs red) or Free for all.
+- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
 
-**Mouse as the stick:** choose `Stick: Mouse` in the opening menu, or press **8** in flight. Moving the mouse moves the stick and it stays where you leave it; right click = back to centre, left click = fire, **9 / 0** = sensitivity.
+**Mouse as the stick:** choose `Stick: Mouse` in **Settings**, or press **8** in flight. Moving the mouse moves the stick and it stays where you leave it; right click = back to centre, left click = fire, **9 / 0** = sensitivity.
 
-Press **?** or **F2** in the game for all the keys.
+Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all the keys.
 
 ![Cockpit](screenshots/cockpit.png)
 
@@ -103,7 +113,7 @@ Press **?** or **F2** in the game for all the keys.
 - **Engine, gun, buffet and flap recordings:** from the FlightGear Supermarine Spitfire by Vivian Meazza, GNU GPL v2 or later. The originals and the script that prepares them are in [`sounds-source/`](sounds-source/).
 - **Fonts:** Barlow, under the SIL Open Font License.
 - **Graphics/windowing library:** [raylib](https://www.raylib.com), under the zlib license.
-- **Map of Kibbutz Gat and the land round it:** heights from NASA SRTM (public domain). Ground colours from [Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0, adjusted for the game. Roads, buildings, woods, fields and reservoirs © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database Licence (ODbL).
+- **Map of Kibbutz Gat and the land round it:** heights from NASA SRTM (public domain). Ground colours from Copernicus Sentinel-2 pictures of 18 February 2026 ([open archive on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/)); contains modified Copernicus Sentinel data 2026, adjusted for the game. Where trees, scrub and crops grow: [ESA WorldCover](https://esa-worldcover.org) 10 m 2021 v200, © ESA WorldCover project / contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, adapted. Roads, railways, buildings, woods, orchards, sports pitches and reservoirs © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database Licence (ODbL).
 - **Windows build:** compiled with [mingw-w64](https://www.mingw-w64.org); its runtime start-up code is under the Zope Public License 2.1.
 
 All licence texts are in [`licenses/`](licenses/).
