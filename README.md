@@ -20,7 +20,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 **שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים, עצים ומבנים. בוחרים `Map` יחד עם המשימה, או בלובי כשמארחים משחק.
 
-**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים, או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
+**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים (ב־**Your aircraft** אפשר לבחור לטוס במסרשמיט Bf 109 במקום בספיטפייר), או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -52,7 +52,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 - **החברים:** לוחצים **JOIN A GAME** ובוחרים את המשחק מהרשימה, או מקלידים את הכתובת שמופיעה אצל המארח.
 - **מצבי משחק** (המארח בוחר ולוחץ **START**):
   - **Bombers** — כולם יחד נגד שישה מפציצים, עם או בלי ליווי של מסרשמיטים 109 (**Their escort**). כשכולם למטה, מגיעים שישה חדשים. לליווי כל השחקנים צריכים גרסה 1.5.
-  - **Escort** — כולם יחד מלווים את הלנקסטרים. כשהמשימה נגמרת היא מתחילה מחדש אחרי חצי דקה.
+  - **Escort** — כולם יחד מלווים את הלנקסטרים. כשהמשימה נגמרת היא מתחילה מחדש אחרי חצי דקה. ב־**Players ← Two sides** מתחלקים לשני צדדים: צד אחד מלווה את הלנקסטרים בספיטפיירים, והצד השני טס במסרשמיטים 109 וצריך לעצור אותם. המארח לוחץ על התג של כל שחקן (SPIT / 109). לשני צדדים כל השחקנים צריכים גרסה 1.6.
   - **Vs fighters** — כולם יחד נגד גלים של מטוסי קרב, אויב אחד לכל שחקן או מספר שבוחרים.
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
   - **Free for all** — כל אחד נגד כולם. עם חבר אחד זה דו־קרב.
@@ -100,13 +100,13 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ### Flying alone
 
-Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
+Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters; under **Your aircraft** you can fly a Messerschmitt Bf 109 instead of the Spitfire. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
 
 ### Network play (up to 4)
 
 Everyone must run the same version, and be on the same Wi-Fi or connected with Tailscale.
 - **Between homes:** everyone installs [Tailscale](https://tailscale.com) and signs in. The host shares his computer with the friend ([machine list](https://login.tailscale.com/admin/machines) → Share) and the friend accepts. The host's lobby shows a Tailscale address with a **COPY** button; the friend pastes it in **JOIN A GAME**.
-- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers, with or without their escort of Messerschmitt 109s; for the escort everyone needs version 1.5), Escort (all of you protect the Lancasters), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
+- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers, with or without their escort of Messerschmitt 109s; for the escort everyone needs version 1.5), Escort (all of you protect the Lancasters; or **Players → Two sides**: one side escorts them in Spitfires, the other flies Messerschmitt 109s and has to stop them. The host clicks each player's SPIT / 109 badge; everyone needs version 1.6), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
 - **Esc** from the host takes everyone back to the lobby, still connected. A friend who presses Esc leaves by himself.
 
