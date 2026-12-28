@@ -51,7 +51,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 - **המארח:** לוחץ **HOST A GAME**. אם macOS שואל "לאפשר חיבורים נכנסים?", עונים **Allow**.
 - **החברים:** לוחצים **JOIN A GAME** ובוחרים את המשחק מהרשימה, או מקלידים את הכתובת שמופיעה אצל המארח.
 - **מצבי משחק** (המארח בוחר ולוחץ **START**):
-  - **Bombers** — כולם יחד נגד שישה מפציצים. כשכולם למטה, מגיעים שישה חדשים.
+  - **Bombers** — כולם יחד נגד שישה מפציצים, עם או בלי ליווי של מסרשמיטים 109 (**Their escort**). כשכולם למטה, מגיעים שישה חדשים. לליווי כל השחקנים צריכים גרסה 1.5.
   - **Escort** — כולם יחד מלווים את הלנקסטרים. כשהמשימה נגמרת היא מתחילה מחדש אחרי חצי דקה.
   - **Vs fighters** — כולם יחד נגד גלים של מטוסי קרב, אויב אחד לכל שחקן או מספר שבוחרים.
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
@@ -76,6 +76,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | Tab | מבט מבחוץ |
 | H | מעקב ראש במצלמה |
 | Shift (לחוץ) | זום וכיוון עדין |
+| Settings ← Sensitivity | הרגישות של כל מקש ושל העכבר, בנפרד לטיסה, לכיוון (Shift) ולתנועה עדינה (Alt), עם סטיק לניסוי |
 | N | יריב חדש, או התחלה מחדש של משימת המפציצים |
 | Backspace | בטיסה לבד: חזרה לבחירת המשימה. ברשת: חזרה מיד לאוויר |
 | ? או F2 | כל המקשים |
@@ -105,7 +106,7 @@ Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighter
 
 Everyone must run the same version, and be on the same Wi-Fi or connected with Tailscale.
 - **Between homes:** everyone installs [Tailscale](https://tailscale.com) and signs in. The host shares his computer with the friend ([machine list](https://login.tailscale.com/admin/machines) → Share) and the friend accepts. The host's lobby shows a Tailscale address with a **COPY** button; the friend pastes it in **JOIN A GAME**.
-- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers), Escort (all of you protect the Lancasters), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
+- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers, with or without their escort of Messerschmitt 109s; for the escort everyone needs version 1.5), Escort (all of you protect the Lancasters), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
 - **Esc** from the host takes everyone back to the lobby, still connected. A friend who presses Esc leaves by himself.
 
@@ -114,6 +115,8 @@ Everyone must run the same version, and be on the same Wi-Fi or connected with T
 **Mouse to look around:** choose `Look around: Mouse` in **Settings**. Right click = look ahead, left click = fire, **9 / 0** = sensitivity.
 
 Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all the keys.
+
+**Sensitivity:** in **Settings → Sensitivity** you set how fast each key and the mouse move the controls, separately for flying, for aiming (Shift held) and for fine movement (Alt held). A stick on that screen lets you try the values before you fly.
 
 ![Cockpit](screenshots/cockpit.png)
 
