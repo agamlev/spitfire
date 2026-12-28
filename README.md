@@ -2,7 +2,7 @@
 
 ![Outside view](screenshots/outside.png)
 
-A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), a mission against a formation of bombers, and network play for up to 4 players on the same home Wi-Fi.
+A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), a mission against a formation of bombers, a Lancaster escort over Normandy, and network play for up to 4 players, on the same Wi-Fi or between homes with Tailscale.
 
 **[⬇ Mac: Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)** · **[⬇ Windows: Spitfire-Windows.zip (first version, beta)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**
 
@@ -16,11 +16,11 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ## עברית
 
-סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות), ומשימה נגד מבנה מפציצים. אפשר גם לשחק ברשת עד 4 שחקנים על אותו Wi-Fi ביתי.
+סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות), ומשימה נגד מבנה מפציצים. יש גם משימת ליווי של לנקסטרים מעל נורמנדי, ומשחק ברשת עד 4 שחקנים, על אותו Wi-Fi או בין בתים שונים עם Tailscale.
 
 **שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים, עצים ומבנים. בוחרים `Map` יחד עם המשימה, או בלובי כשמארחים משחק.
 
-**שתי משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים, או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל.
+**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים, או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -44,12 +44,15 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ### משחק ברשת (עד 4 שחקנים)
 
-כולם צריכים להיות על **אותו Wi-Fi** (לא רשת אורחים), ועם **אותה גרסה** של המשחק.
+כולם צריכים **אותה גרסה** של המשחק, ולהיות על **אותו Wi-Fi** (לא רשת אורחים) או מחוברים ב־Tailscale.
+
+**בין בתים שונים:** כל אחד מתקין את [Tailscale](https://tailscale.com) ומתחבר. המארח משתף את המחשב שלו עם החבר ([רשימת המחשבים](https://login.tailscale.com/admin/machines) ← Share), והחבר מאשר את ההזמנה. בלובי של המארח מופיעה כתובת Tailscale עם כפתור **COPY**. שולחים אותה לחבר, והוא מדביק אותה ב־**JOIN A GAME**.
 
 - **המארח:** לוחץ **HOST A GAME**. אם macOS שואל "לאפשר חיבורים נכנסים?", עונים **Allow**.
 - **החברים:** לוחצים **JOIN A GAME** ובוחרים את המשחק מהרשימה, או מקלידים את הכתובת שמופיעה אצל המארח.
 - **מצבי משחק** (המארח בוחר ולוחץ **START**):
   - **Bombers** — כולם יחד נגד שישה מפציצים. כשכולם למטה, מגיעים שישה חדשים.
+  - **Escort** — כולם יחד מלווים את הלנקסטרים. כשהמשימה נגמרת היא מתחילה מחדש אחרי חצי דקה.
   - **Vs fighters** — כולם יחד נגד גלים של מטוסי קרב, אויב אחד לכל שחקן או מספר שבוחרים.
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
   - **Free for all** — כל אחד נגד כולם. עם חבר אחד זה דו־קרב.
@@ -94,12 +97,13 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ### Flying alone
 
-Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader.
+Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
 
 ### Network play (up to 4)
 
-Everyone must be on the same Wi-Fi and run the same version.
-- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
+Everyone must run the same version, and be on the same Wi-Fi or connected with Tailscale.
+- **Between homes:** everyone installs [Tailscale](https://tailscale.com) and signs in. The host shares his computer with the friend ([machine list](https://login.tailscale.com/admin/machines) → Share) and the friend accepts. The host's lobby shows a Tailscale address with a **COPY** button; the friend pastes it in **JOIN A GAME**.
+- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers), Escort (all of you protect the Lancasters), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
 
 **Mouse as the stick:** choose `Stick: Mouse` in **Settings**, or press **8** in flight. Moving the mouse moves the stick and it stays where you leave it; right click = back to centre, left click = fire, **9 / 0** = sensitivity.
@@ -114,6 +118,8 @@ Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all
 - **Fonts:** Barlow, under the SIL Open Font License.
 - **Graphics/windowing library:** [raylib](https://www.raylib.com), under the zlib license.
 - **Map of Kibbutz Gat and the land round it:** heights from NASA SRTM (public domain). Ground colours from Copernicus Sentinel-2 pictures of 18 February 2026 ([open archive on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/)); contains modified Copernicus Sentinel data 2026, adjusted for the game. Where trees, scrub and crops grow: [ESA WorldCover](https://esa-worldcover.org) 10 m 2021 v200, © ESA WorldCover project / contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, adapted. Roads, railways, buildings, woods, orchards, sports pitches and reservoirs © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database Licence (ODbL).
+- **Map of Carentan and the Normandy coast:** the same sources as the Gat map; contains modified Copernicus Sentinel data 2021 and 2025, adjusted for the game. Details in the game's `data/maps/normandy/CREDITS.md`.
+- **Radio voices:** AI-generated with OpenAI text-to-speech.
 - **Windows build:** compiled with [mingw-w64](https://www.mingw-w64.org); its runtime start-up code is under the Zope Public License 2.1.
 
 All licence texts are in [`licenses/`](licenses/).
