@@ -40,7 +40,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 2. לוחצים פעמיים על **Spitfire.exe** שבתוך התיקייה. הקובץ צריך להישאר ליד התיקייה `data`.
 3. **בפתיחה הראשונה** ייתכן ש־Windows יציג "Windows protected your PC", כי המשחק לא חתום. לוחצים **More info** ואז **Run anyway**.
 4. במשחק ברשת, Windows ישאל על חומת האש. מאשרים **Private networks**.
-5. מעקב ראש במצלמה עדיין לא זמין ב־Windows.
+5. מעקב ראש במצלמה לא זמין ב־Windows. במקומו אפשר להסתכל מסביב עם העכבר: **Settings ← Look around ← Mouse**.
 
 ### משחק ברשת (עד 4 שחקנים)
 
@@ -57,6 +57,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
   - **Free for all** — כל אחד נגד כולם. עם חבר אחד זה דו־קרב.
 - מי שנופל חוזר לאוויר לבד אחרי כמה שניות.
+- **Esc** אצל המארח מחזיר את כולם ללובי, בלי להתנתק. חבר שלוחץ Esc יוצא לבד.
 - המארח הוא מרכז המשחק, אז עדיף שזה יהיה המחשב החזק מביניכם. שחקן שמגיע באמצע נכנס ישר למשחק.
 
 ### מקשים עיקריים
@@ -69,6 +70,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | ↑ / ↓ | מצערת |
 | SPACE | ירי |
 | 8 | עכבר כסטיק: הזזה = סטיק, קליק ימני = מרכז, קליק שמאלי = ירי (9 / 0 רגישות) |
+| Settings ← Look around ← Mouse | מבט בעכבר: הזזה = מבט, קליק ימני = קדימה, קליק שמאלי = ירי (9 / 0 רגישות) |
 | F | מדפים |
 | Z / C, Q / E | מבט לצדדים / למעלה ולמטה (V: קדימה) |
 | Tab | מבט מבחוץ |
@@ -93,7 +95,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 1. Download **[Spitfire-Windows.zip](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**, extract it and double-click **Spitfire.exe** (keep it next to the `data` folder).
 2. If Windows shows "Windows protected your PC" (the game is not signed), click **More info → Run anyway**.
-3. For network play, allow **Private networks** when the firewall asks. Head tracking is not available on Windows yet.
+3. For network play, allow **Private networks** when the firewall asks. Head tracking is not available on Windows; look around with the mouse instead (**Settings → Look around → Mouse**).
 
 ### Flying alone
 
@@ -105,8 +107,11 @@ Everyone must run the same version, and be on the same Wi-Fi or connected with T
 - **Between homes:** everyone installs [Tailscale](https://tailscale.com) and signs in. The host shares his computer with the friend ([machine list](https://login.tailscale.com/admin/machines) → Share) and the friend accepts. The host's lobby shows a Tailscale address with a **COPY** button; the friend pastes it in **JOIN A GAME**.
 - **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers), Escort (all of you protect the Lancasters), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
+- **Esc** from the host takes everyone back to the lobby, still connected. A friend who presses Esc leaves by himself.
 
 **Mouse as the stick:** choose `Stick: Mouse` in **Settings**, or press **8** in flight. Moving the mouse moves the stick and it stays where you leave it; right click = back to centre, left click = fire, **9 / 0** = sensitivity.
+
+**Mouse to look around:** choose `Look around: Mouse` in **Settings**. Right click = look ahead, left click = fire, **9 / 0** = sensitivity.
 
 Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all the keys.
 
