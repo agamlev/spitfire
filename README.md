@@ -40,7 +40,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 2. לוחצים פעמיים על **Spitfire.exe** שבתוך התיקייה. הקובץ צריך להישאר ליד התיקייה `data`.
 3. **בפתיחה הראשונה** ייתכן ש־Windows יציג "Windows protected your PC", כי המשחק לא חתום. לוחצים **More info** ואז **Run anyway**.
 4. במשחק ברשת, Windows ישאל על חומת האש. מאשרים **Private networks**.
-5. מעקב ראש במצלמה לא זמין ב־Windows. במקומו אפשר להסתכל מסביב עם העכבר: **Settings ← Look around ← Mouse**.
+5. **מעקב ראש במצלמה** (חדש ב־1.10, עוד לא נבדק על מחשב Windows אמיתי): **Settings ← Look around ← Camera**. בפעם הראשונה נפתח כיול קצר, שמזהה גם אם המצלמה מראה תמונת מראה. **N** מחליף מצלמה. לא צריך להתקין כלום, והתמונות לא נשמרות ולא נשלחות. אפשר גם להסתכל מסביב עם העכבר: **Mouse** באותה שורה.
 
 ### משחק ברשת (עד 4 שחקנים)
 
@@ -74,7 +74,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | F | מדפים |
 | Z / C, Q / E | מבט לצדדים / למעלה ולמטה (V: קדימה) |
 | Tab | מבט מבחוץ |
-| H | מעקב ראש במצלמה |
+| H | מעקב ראש במצלמה (ב־Windows: מצלמה או עכבר, מה שהיה בשימוש לאחרונה) |
 | Shift (לחוץ) | זום וכיוון עדין |
 | Settings ← Sensitivity | הרגישות של כל מקש ושל העכבר, בנפרד לטיסה, לכיוון (Shift) ולתנועה עדינה (Alt), עם סטיק לניסוי |
 | N | יריב חדש, או התחלה מחדש של משימת המפציצים |
@@ -96,7 +96,8 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 1. Download **[Spitfire-Windows.zip](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**, extract it and double-click **Spitfire.exe** (keep it next to the `data` folder).
 2. If Windows shows "Windows protected your PC" (the game is not signed), click **More info → Run anyway**.
-3. For network play, allow **Private networks** when the firewall asks. Head tracking is not available on Windows; look around with the mouse instead (**Settings → Look around → Mouse**).
+3. For network play, allow **Private networks** when the firewall asks.
+4. **Head tracking with the camera** (new in 1.10, not yet tried on a real Windows PC): **Settings → Look around → Camera**. The first time, a short calibration opens; it also finds out if your camera shows a mirror picture. **N** changes to the next camera. Nothing to install, and the pictures are neither stored nor sent. Or look around with the mouse: **Mouse** in the same row.
 
 ### Flying alone
 
@@ -128,6 +129,7 @@ Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all
 - **Gun recordings:** [autocannon](https://freesound.org/people/qubodup/sounds/854186/) and [.50 machine gun](https://freesound.org/people/qubodup/sounds/183656/) by qubodup on Freesound, CC0.
 - **Buffet and flap recordings:** from the FlightGear Supermarine Spitfire by Vivian Meazza, GNU GPL v2 or later (as were the engine and guns up to version 1.7).
 - The original recordings and the script that prepares them are in [`sounds-source/`](sounds-source/).
+- **Head tracking on Windows:** [YuNet](https://github.com/ShiqiYu/YuNet) (libfacedetection) by Shiqi Yu, 3-clause BSD, slightly changed, finds the face; the face landmark model of [MediaPipe](https://github.com/google-ai-edge/mediapipe) by Google, Apache License 2.0, converted to another file format, follows it.
 - **Fonts:** Barlow, under the SIL Open Font License.
 - **Graphics/windowing library:** [raylib](https://www.raylib.com), under the zlib license.
 - **Map of Kibbutz Gat and the land round it:** heights from NASA SRTM (public domain). Ground colours from Copernicus Sentinel-2 pictures of 18 February 2026 ([open archive on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/)); contains modified Copernicus Sentinel data 2026, adjusted for the game. Where trees, scrub and crops grow: [ESA WorldCover](https://esa-worldcover.org) 10 m 2021 v200, © ESA WorldCover project / contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, adapted. Roads, railways, buildings, woods, orchards, sports pitches and reservoirs © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database Licence (ODbL).
