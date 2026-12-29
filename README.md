@@ -2,7 +2,7 @@
 
 ![Outside view](screenshots/outside.png)
 
-A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), a mission against a formation of bombers, a Lancaster escort over Normandy, and network play for up to 4 players, on the same Wi-Fi or between homes with Tailscale.
+A realistic Spitfire LF Mk IX flight and dogfight simulator: full flight physics, the real cockpit, cannon and machine guns, AI enemies that fly by the textbook (and as pairs, with teamwork), a mission against a formation of bombers, a Lancaster escort over Normandy, patrols and free hunting along the front line, and network play for up to 4 players, on the same Wi-Fi or between homes with Tailscale.
 
 **[⬇ Mac: Spitfire.dmg](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire.dmg)** · **[⬇ Windows: Spitfire-Windows.zip (first version, beta)](https://github.com/agamlev/spitfire/releases/latest/download/Spitfire-Windows.zip)**
 
@@ -16,11 +16,15 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ## עברית
 
-סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות), ומשימה נגד מבנה מפציצים. יש גם משימת ליווי של לנקסטרים מעל נורמנדי, ומשחק ברשת עד 4 שחקנים, על אותו Wi-Fi או בין בתים שונים עם Tailscale.
+סימולטור טיסה וקרבות אוויר ריאליסטי של ספיטפייר LF Mk IX: פיזיקת טיסה מלאה, תא טייס אמיתי, תותחים ומקלעים, ואויבי AI שטסים לפי תרגולות מוכרות (וגם בזוגות, עם עבודת צוות), ומשימה נגד מבנה מפציצים. יש גם משימת ליווי של לנקסטרים מעל נורמנדי, פטרולים וציד חופשי לאורך קו החזית, ומשחק ברשת עד 4 שחקנים, על אותו Wi-Fi או בין בתים שונים עם Tailscale.
 
 **שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים, עצים ומבנים. בוחרים `Map` יחד עם המשימה, או בלובי כשמארחים משחק.
 
-**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים (ב־**Your aircraft** אפשר לבחור לטוס במסרשמיט Bf 109 במקום בספיטפייר, עם תא טייס משלו: כוונת Revi ומחוונים גרמניים, ותותח 30 מ"מ), או **Bombers**, שישה מפציצים בגובה 25,000 רגל. תותחן שנפגע מפסיק לירות, והכיוון שלו נשאר פתוח לתקיפה. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
+**חמש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד עד ארבעה (ב־**Your aircraft** אפשר לבחור לטוס במסרשמיט Bf 109 במקום בספיטפייר, עם תא טייס משלו: כוונת Revi ומחוונים גרמניים, ותותח 30 מ"מ), או **Bombers**, שישה מפציצים בגובה 25,000 רגל. תותחן שנפגע מפסיק לירות, והכיוון שלו נשאר פתוח לתקיפה. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן. **Patrol**: פטרול מעל החזית בספיטפייר נגד שטוקות, או במסרשמיט 109 נגד מוסקיטו שטסים נמוך מעל הים. **Hunt**: ציד חופשי לאורך קו החזית, עם נ"מ מתחת. מי שמעמיק מדי לצד השני, מזניקים נגדו מטוסי קרב. בכל המשימות אפשר לצאת לבד, להוביל, או לטוס אחרי מפקד ממוחשב.
+
+**מפה על הברך:** לוחצים **M** במשימות מעל נורמנדי או מעל קיבוץ גת. הבקרה אומרת ליד איזה כפר ראו את האויב, ומחפשים אותו על המפה. העיגול הכחול מראה בערך איפה הייתם כשפתחתם אותה.
+
+![המפה](screenshots/map.png)
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -53,6 +57,8 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 - **מצבי משחק** (המארח בוחר ולוחץ **START**):
   - **Bombers** — כולם יחד נגד שישה מפציצים, עם או בלי ליווי של מסרשמיטים 109 (**Their escort**). כשכולם למטה, מגיעים שישה חדשים. לליווי כל השחקנים צריכים גרסה 1.5 ומעלה. כדי שתותחני המפציצים יפסיקו לירות כשפוגעים בהם, כולם צריכים 1.9.
   - **Escort** — כולם יחד מלווים את הלנקסטרים. כשהמשימה נגמרת היא מתחילה מחדש אחרי חצי דקה. ב־**Players ← Two sides** מתחלקים לשני צדדים: צד אחד מלווה את הלנקסטרים בספיטפיירים, והצד השני טס במסרשמיטים 109 וצריך לעצור אותם. המארח לוחץ על התג של כל שחקן (SPIT / 109). לשני צדדים כל השחקנים צריכים גרסה 1.6 ומעלה.
+  - **Patrol** ו־**Hunt** — אותן משימות מעל החזית כמו בטיסה לבד, כולם יחד. כל השחקנים צריכים גרסה 1.15.
+  - **Your leader ← Computer** — בכל משחק שבו כולם באותו צד, מפקד ממוחשב מוביל אתכם. כל השחקנים צריכים 1.15.
   - **Vs fighters** — כולם יחד נגד גלים של מטוסי קרב, אויב אחד לכל שחקן או מספר שבוחרים.
   - **Two sides** — שתי קבוצות, כחול נגד אדום. המארח מעביר שחקן לקבוצה השנייה בלחיצה על התג שלו.
   - **Free for all** — כל אחד נגד כולם. עם חבר אחד זה דו־קרב.
@@ -71,6 +77,9 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 | SPACE | ירי |
 | 8 | עכבר כסטיק: הזזה = סטיק, קליק ימני = מרכז, קליק שמאלי = ירי (9 / 0 רגישות) |
 | Settings ← Look around ← Mouse | מבט בעכבר: הזזה = מבט, קליק ימני = קדימה, קליק שמאלי = ירי (9 / 0 רגישות) |
+| M | המפה על הברך |
+| , / . | טרים הגה כיוון (עד 1.10 זה היה M / ,) |
+| O | כיתובים ליד מטוסים |
 | F | מדפים |
 | Z / C, Q / E | מבט לצדדים / למעלה ולמטה (V: קדימה) |
 | Tab | מבט מבחוץ |
@@ -101,13 +110,17 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ### Flying alone
 
-Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters; under **Your aircraft** you can fly a Messerschmitt Bf 109 instead of the Spitfire, with its own cockpit (Revi gunsight, German instruments) and a 30 mm cannon. **Bombers:** six bombers at 25,000 ft. A gunner who is hit stops firing, which leaves his side open to attack; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
+Click **FLY ALONE** and choose a mission. **Dogfight:** one to four enemy fighters; under **Your aircraft** you can fly a Messerschmitt Bf 109 instead of the Spitfire, with its own cockpit (Revi gunsight, German instruments) and a 30 mm cannon. **Bombers:** six bombers at 25,000 ft. A gunner who is hit stops firing, which leaves his side open to attack; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan. **Patrol:** guard the front in a Spitfire against Stukas, or fly a 109 against Mosquitos coming in low over the sea. **Hunt:** roam along the front line, with flak below; go too deep and fighters are sent up after you. In every mission you can fly alone, lead, or follow a computer leader.
+
+**The map on your knee:** press **M** over Normandy or Kibbutz Gat. The controller says near which village the enemy was seen; find it on the map. The blue ring shows roughly where you were when you opened it.
+
+![The map](screenshots/map.png)
 
 ### Network play (up to 4)
 
 Everyone must run the same version, and be on the same Wi-Fi or connected with Tailscale.
 - **Between homes:** everyone installs [Tailscale](https://tailscale.com) and signs in. The host shares his computer with the friend ([machine list](https://login.tailscale.com/admin/machines) → Share) and the friend accepts. The host's lobby shows a Tailscale address with a **COPY** button; the friend pastes it in **JOIN A GAME**.
-- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers, with or without their escort of Messerschmitt 109s; for the escort everyone needs version 1.5 or newer, and for gunners who fall silent when hit, 1.9), Escort (all of you protect the Lancasters; or **Players → Two sides**: one side escorts them in Spitfires, the other flies Messerschmitt 109s and has to stop them. The host clicks each player's SPIT / 109 badge; everyone needs version 1.6 or newer), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). Whoever goes down is back in the air a few seconds later.
+- **Host:** click **HOST A GAME** (allow incoming connections if asked). Pick a mode, then press **START**: Bombers (all of you against six bombers, with or without their escort of Messerschmitt 109s; for the escort everyone needs version 1.5 or newer, and for gunners who fall silent when hit, 1.9), Escort (all of you protect the Lancasters; or **Players → Two sides**: one side escorts them in Spitfires, the other flies Messerschmitt 109s and has to stop them. The host clicks each player's SPIT / 109 badge; everyone needs version 1.6 or newer), Patrol and Hunt (the front-line missions, all together; everyone needs 1.15), Vs fighters (all of you against waves of fighters), Two sides (blue vs red) or Free for all (with one friend: a duel). When all of you are on one side, **Your leader → Computer** gives you a computer leader (everyone needs 1.15). Whoever goes down is back in the air a few seconds later.
 - **Friends:** click **JOIN A GAME** and pick the game, or type the address the host's screen shows.
 - **Esc** from the host takes everyone back to the lobby, still connected. A friend who presses Esc leaves by himself.
 
