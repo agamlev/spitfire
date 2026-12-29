@@ -3,14 +3,15 @@
 
     python3 tools/build_sounds.py
 
-For each engine recording: remove DC and rumble below 20 Hz, resample to 44.1 kHz, measure the
-firing note (V12 four-stroke: 6 firing pulses per crank revolution, plus a strong half-order), cut a
-loop whose length is a whole number of engine cycles where the end best matches the start, and
-crossfade the seam so it loops without a click. All loops are levelled to the same loudness so the
+For each engine loop: take a steady stretch of the recording, remove DC and rumble below 20 Hz, measure
+the engine's cycle frequency (a V12 four-stroke: one cycle = two crank revolutions), cut a loop whose
+length is a whole number of cycles where the end best matches the start, and crossfade the seam so it
+loops without a click. All loops are levelled to the same loudness so the
 game can crossfade between them by rpm. Writes data/sounds/*.wav plus data/sounds/sounds.txt (the
 native rpm of each loop; audio.cpp reads it).
 """
 import os
+import subprocess
 import wave
 
 import numpy as np
@@ -23,14 +24,22 @@ SR = 44100
 
 
 def load(name):
-    with wave.open(os.path.join(SRC, name), "rb") as w:
-        n, ch, sr = w.getnframes(), w.getnchannels(), w.getframerate()
-        x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float64) / 32768
-    if ch > 1:
-        x = x.reshape(-1, ch).mean(axis=1)
-    if sr != SR:
-        g = np.gcd(SR, sr)
-        x = resample_poly(x, SR // g, sr // g)
+    """A source recording as mono float at 44.1 kHz. WAV is read directly; anything else (the Ogg and
+    MP3 sources) is decoded by ffmpeg, which must be installed for those."""
+    path = os.path.join(SRC, name)
+    if name.endswith(".wav"):
+        with wave.open(path, "rb") as w:
+            n, ch, sr = w.getnframes(), w.getnchannels(), w.getframerate()
+            x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float64) / 32768
+        if ch > 1:
+            x = x.reshape(-1, ch).mean(axis=1)
+        if sr != SR:
+            g = np.gcd(SR, sr)
+            x = resample_poly(x, SR // g, sr // g)
+    else:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                             check=True, capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
     x = sosfiltfilt(butter(2, 20, "highpass", fs=SR, output="sos"), x - x.mean())
     return x
 
@@ -52,15 +61,16 @@ def level(x, target_db):
     return x * 10 ** ((target_db - rms_db(x)) / 20)
 
 
-def firing_freq(x, lo, hi):
-    """Firing frequency (Hz) by harmonic sum, searched in [lo, hi]. A V12's note has a strong
-    half-order (firing / 2), so an unconstrained search is ambiguous by an octave: the window comes
-    from what each recording is (idle / cruise / full power, as FlightGear's own sound file maps them)."""
-    N = len(x)
-    S = np.abs(np.fft.rfft(x * np.hanning(N)))
+def cycle_freq(x, lo, hi):
+    """Engine cycle frequency (Hz; one cycle = two crank revolutions, so rpm = 120 x this). A V12 heard
+    from outside is a comb of lines at multiples of it (firing = the 12th). Searched in [lo, hi]."""
+    N = 1 << 18
+    S = np.abs(np.fft.rfft(x[:N] * np.hanning(min(len(x), N)), N))
+    df = SR / N
     best, bf = 0, 0
-    for c in np.arange(lo, hi, 0.05):
-        v = sum(S[int(round(c * k * N / SR))] / k ** 0.5 for k in range(1, 7))
+    for c in np.arange(lo, hi, 0.01):
+        k = np.arange(1, int(650 / c))
+        v = S[np.round(k * c / df).astype(int)].sum() / np.sqrt(len(k))
         if v > best:
             best, bf = v, c
     return bf
@@ -89,22 +99,60 @@ def make_loop(x, cycle_s, fade_s=0.12, skip_s=0.08):
     return loop, best
 
 
+# The engine loops: (output, source, from s, to s, cycle-frequency window Hz). Each is a stretch of a display
+# flight where the note stands still (the aircraft neither closing nor turning away) and nobody speaks.
+# The native rpm is what is HEARD there (Doppler included): the game only needs each loop's own pitch.
+HAHN_SPIT, HAHN_109 = "hahnweide_2011_spitfire_xvi.ogg", "hahnweide_2011_bf109_g4.ogg"
+ENGINES = [
+    ("merlin_low.wav", HAHN_SPIT, 118.5, 126.5, 16.5, 18.5),
+    ("merlin_mid.wav", HAHN_SPIT, 93.0, 97.0, 17.5, 19.5),
+    ("merlin_high.wav", HAHN_SPIT, 101.0, 105.0, 19.0, 21.0),
+    ("db605_low.wav", HAHN_109, 49.5, 52.5, 13.0, 14.5),
+    ("db605_mid.wav", HAHN_109, 5.5, 10.0, 14.2, 15.5),
+    ("db605_high.wav", HAHN_109, 60.3, 64.2, 16.2, 17.6),
+]
+
+
+def one_shot(x, t0, length, fade, peak_db):
+    """One report: from just before its peak (searched from t0), `length` s long, faded out over `fade` s."""
+    a = int(t0 * SR)
+    pk = a + int(np.argmax(np.abs(x[a:a + int(0.25 * SR)])))
+    on = pk
+    while on > a and np.abs(x[on - 220:on]).max() > 0.05 * np.abs(x[pk]):  # back to the start of the report
+        on -= 44
+    y = x[max(on - 88, 0):on + int(length * SR)].copy()
+    y[:88] *= np.linspace(0, 1, 88)
+    f = int(fade * SR)
+    y[-f:] *= np.linspace(1, 0, f) ** 2
+    return y * 10 ** (peak_db / 20) / np.max(np.abs(y))
+
+
 def main():
     lines = []
-    # engine loops: (output, source); the native rpm comes from the measured note
-    # (output, source, firing-frequency window Hz): idle ~1000-1300 rpm, cruise ~1300-1700, power ~1900-2500
-    for out, src, lo, hi in [("merlin_low.wav", "merlin_rpm1.wav", 95, 130), ("merlin_mid.wav", "spita.wav", 130, 170),
-                             ("merlin_high.wav", "merlin_rpm4.wav", 190, 250)]:
-        x = load(src)
-        h = firing_freq(x, lo, hi)
-        rpm = h * 10  # V12 four-stroke: 6 firings per crank revolution -> firing Hz = rpm / 60 * 6
-        cycle = 120.0 / rpm  # one full firing cycle = two crank revolutions
-        loop, corr = make_loop(x, cycle)
+    cache = {}
+    for out, src, t0, t1, lo, hi in ENGINES:
+        if src not in cache:
+            cache[src] = load(src)
+        x = cache[src][int(t0 * SR):int(t1 * SR)]
+        # the aircraft comes nearer or goes away while it is heard: even the loudness out over the
+        # stretch, or the loop would swell and sink once every turn
+        env = np.sqrt(sosfiltfilt(butter(2, 1.5, "lowpass", fs=SR, output="sos"), x ** 2).clip(1e-9))
+        x = x * (env.mean() / env)
+        c = cycle_freq(x, lo, hi)
+        rpm = c * 120
+        loop, corr = make_loop(x, 1.0 / c, fade_s=0.25, skip_s=0.05)
         loop = level(loop, -16.0)
         save(out, loop)
-        print(f"{out:16s} from {src:16s} firing {h:6.2f} Hz -> {rpm:6.0f} rpm, loop {len(loop)/SR:5.2f} s "
-              f"({len(loop)/SR/cycle:4.1f} cycles), seam correlation {corr:+.2f}")
+        print(f"{out:16s} from {src} {t0:.1f}-{t1:.1f} s: cycle {c:5.2f} Hz -> {rpm:5.0f} rpm, loop {len(loop)/SR:5.2f} s "
+              f"({len(loop)/SR*c:5.1f} cycles), seam correlation {corr:+.2f}")
         lines.append(f"{out} {rpm:.0f}")
+
+    # guns: the last round of a burst, so its tail is its own
+    ac = load("autocannon_25mm_burst.mp3")
+    save("cannon.wav", one_shot(ac, 0.50, 0.75, 0.35, -1.0))
+    save("cannon109.wav", one_shot(ac, 0.22, 0.27, 0.10, -1.0))   # the Messerschmitt's: the round before it, cut short (the game plays it slower: a 30 mm)
+    save("mg.wav", one_shot(load("browning_50cal.mp3"), 34.55, 0.45, 0.20, -1.0))
+    print("cannon.wav, mg.wav")
 
     # buffet rumble loop (no engine note: plain seam search over ~0.5 s periods)
     x = load("stall-a.wav")
@@ -113,7 +161,7 @@ def main():
     print(f"buffet.wav loop {len(loop)/SR:.2f} s, seam correlation {corr:+.2f}")
 
     # one-shots: peak-normalised, trimmed silence, short fade-out
-    for out, src, peak_db in [("gunshot.wav", "gunshot.wav", -1.0), ("flaps.wav", "flaps.wav", -3.0)]:
+    for out, src, peak_db in [("flaps.wav", "flaps.wav", -3.0)]:
         x = load(src)
         nz = np.nonzero(np.abs(x) > 10 ** (-50 / 20))[0]
         x = x[nz[0]:nz[-1] + 1]
