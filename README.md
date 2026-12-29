@@ -20,7 +20,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 **שתי מפות:** כפר אנגלי, או הארץ האמיתית סביב קיבוץ גת, עם גבעות, כבישים, עצים ומבנים. בוחרים `Map` יחד עם המשימה, או בלובי כשמארחים משחק.
 
-**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים (ב־**Your aircraft** אפשר לבחור לטוס במסרשמיט Bf 109 במקום בספיטפייר), או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
+**שלוש משימות לטיסה לבד** (`FLY ALONE`): **Dogfight**, קרב מול יריב אחד או שניים (ב־**Your aircraft** אפשר לבחור לטוס במסרשמיט Bf 109 במקום בספיטפייר, עם תא טייס משלו: כוונת Revi ומחוונים גרמניים), או **Bombers**, שישה מפציצים בגובה 25,000 רגל. למפציצים אפשר לצאת לבד, כמוביל של שלישייה, או כמספר 2 או 3 מאחורי מוביל. **Escort**: ליווי שמונה לנקסטרים להפצצת הגשרים בקרנטן.
 
 **דרישות:** מק עם שבב Apple (M1 ומעלה) ו־macOS 13 ומעלה, או Windows 10/11 (64 ביט) עם כרטיס מסך שתומך ב־OpenGL 3.3. מק ו־Windows יכולים לשחק יחד.
 
@@ -100,7 +100,7 @@ Mac: Apple silicon (M1 or later) and macOS 13 Ventura or newer. Windows: 64-bit 
 
 ### Flying alone
 
-Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters; under **Your aircraft** you can fly a Messerschmitt Bf 109 instead of the Spitfire. **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
+Click **FLY ALONE** and choose a mission. **Dogfight:** one or two enemy fighters; under **Your aircraft** you can fly a Messerschmitt Bf 109 instead of the Spitfire, with its own cockpit (Revi gunsight, German instruments). **Bombers:** six bombers at 25,000 ft; fly alone, lead a flight of three, or fly as No. 2 or No. 3 behind a leader. **Escort:** protect eight Lancasters on their way to the bridges at Carentan.
 
 ### Network play (up to 4)
 
@@ -119,6 +119,8 @@ Hold **Shift** to zoom and aim finely. Press **?** or **F2** in the game for all
 **Sensitivity:** in **Settings → Sensitivity** you set how fast each key and the mouse move the controls, separately for flying, for aiming (Shift held) and for fine movement (Alt held). A stick on that screen lets you try the values before you fly.
 
 ![Cockpit](screenshots/cockpit.png)
+
+![Bf 109 cockpit](screenshots/cockpit-109.png)
 
 ## Credits
 
